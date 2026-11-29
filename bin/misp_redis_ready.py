@@ -3,7 +3,6 @@
 import os
 import sys
 import time
-from typing import Optional, Tuple
 import redis
 import logging
 
@@ -23,13 +22,13 @@ def convert_bool(value: str) -> bool:
     error(f"Environment variable 'REDIS_USE_TLS' must be boolean (`true`, `1`, `yes`, `false`, `0` or `no`), `{value}` given")
 
 
-def connect(host: str, port: int, password: Optional[str] = None, use_tls: bool = False) -> redis.Redis:
+def connect(host: str, port: int, password: str | None = None, use_tls: bool = False) -> redis.Redis:
     r = redis.Redis(host=host, port=port, password=password, ssl=use_tls)
     r.ping()
     return r
 
 
-def wait_for_connection(host: str, port: int, password: Optional[str] = None, use_tls: bool = False) -> redis.Redis:
+def wait_for_connection(host: str, port: int, password: str | None = None, use_tls: bool = False) -> redis.Redis:
     logging.info(f"Connecting to Redis server {host}:{port}")
     last_exception = None
     for i in range(1, 10):
@@ -69,7 +68,7 @@ def wait_for_load(connection: redis.Redis):
         logging.warning("Redis is still loading data to memory, waiting skipped")
 
 
-def get_connection_info() -> Tuple[str, int, Optional[str], bool]:
+def get_connection_info() -> tuple[str, int, str | None, bool]:
     host = os.environ.get("REDIS_HOST")
     if host is None:
         error("Environment variable 'REDIS_HOST' not set.")
@@ -84,7 +83,7 @@ def get_connection_info() -> Tuple[str, int, Optional[str], bool]:
 
 
 def main():
-    logging.basicConfig(format="%(asctime)s - %(levelname)s: %(message)s", level=logging.DEBUG)
+    logging.basicConfig(format="%(asctime)s - %(levelname)s: %(message)s", level=logging.INFO)
 
     host, port, password, use_tls = get_connection_info()
     redis = wait_for_connection(host, port, password, use_tls)
