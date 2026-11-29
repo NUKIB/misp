@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        runner: [ ubuntu-24.04-arm, ubuntu-latest ]
+        runner: [ ubuntu-26.04-arm, ubuntu-26.04 ]
     timeout-minutes: 60
     steps:
       - name: Checkout
