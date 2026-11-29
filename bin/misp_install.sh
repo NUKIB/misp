@@ -70,8 +70,9 @@ pip3.12 --no-cache-dir install scripts/mixbox scripts/misp-stix scripts/python-m
 
 # Install MISP composer dependencies
 # Composer provided by MISP itself is outdated, so we have to download latest version
-curl --proto '=https' --tlsv1.3 -sS --location --fail -o /tmp/composer.phar https://getcomposer.org/download/2.11.2/composer.phar
-echo "dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028 /tmp/composer.phar" | sha256sum -c -
+curl --proto '=https' --tlsv1.3 -sS --location --fail --retry 3 --retry-delay 2 --retry-max-time 30 \
+  -o /tmp/composer.phar https://getcomposer.org/download/2.11.3/composer.phar
+echo "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec /tmp/composer.phar" | sha256sum -c -
 cd /var/www/MISP/app/
 # Remove unused packages
 su-exec apache php /tmp/composer.phar --no-cache remove --update-no-dev iglocska/cake-resque
