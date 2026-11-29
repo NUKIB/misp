@@ -31,7 +31,7 @@ mkdir /build/php-modules/
 # Compile simdjson
 mkdir /tmp/simdjson
 cd /tmp/simdjson
-download_and_check https://github.com/JakubOnderka/simdjson_php/archive/92f94a6d5e450a7e62c569681a6df55c6496ec0c.tar.gz 8b26dd26b32822386263eccd3f4c33e3a7a31de4c853262b1672881a291a5367
+download_and_check https://github.com/JakubOnderka/simdjson_php/archive/70c201112f01aeb712f3ecfe7f65f8bd1e1873bb.tar.gz 05516e933cf3f351177648343a07fda72d037d1e490d05c8db36ec806f18fa46
 phpize
 CXXFLAGS="$DEFAULT_FLAGS" CFLAGS="$DEFAULT_FLAGS" LDFLAGS="$DEFAULT_LDFLAGS" ./configure --silent
 make -j"$NPROC"
@@ -52,7 +52,7 @@ mkdir /tmp/zstd
 cd /tmp/zstd
 download_and_check https://github.com/kjdev/php-ext-zstd/archive/refs/tags/0.16.0.tar.gz 0dd59954167de75d8bb335268144a54b4df1326c807580305fc0e3763c923f7d
 cd zstd
-download_and_check https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+download_and_check https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz 2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
 cd ..
 phpize
 CFLAGS="$DEFAULT_FLAGS" LDFLAGS="$DEFAULT_LDFLAGS" ./configure --silent
