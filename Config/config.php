@@ -122,6 +122,7 @@ $config = [
     'custom_css' => {{ MISP_CUSTOM_CSS | str }},
     'tmpdir' => '/tmp',
     'log_client_ip_header' => 'HTTP_X_FORWARDED_FOR',
+    'trusted_proxies' => {{ MISP_TRUSTED_PROXIES | str }},
     'thumbnail_in_redis' => true,
     'self_update' => false,
     'python_bin' => '/usr/bin/python3.12',

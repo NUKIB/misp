@@ -52,7 +52,8 @@ For production usage, please:
 * change passwords for MariaDB and Redis,
 * modify environment variables to requested values,
 * deploy reverse proxy (for example `nginx`) before MISP to handle HTTPS connections.
-  * do not forget to send the proper `[X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For)` header
+  * do not forget to send the proper [`X-Forwarded-For`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For) header
+  * you also have to set `MISP_TRUSTED_PROXIES` so MISP will accept `X-Forwarded-For` from that server
 
 ### Usage in air-gapped environment
 
@@ -116,6 +117,7 @@ By default, MISP requires Redis. MISP will connect to Redis defined in `REDIS_HO
 * `MISP_MODULE_URL` (optional, string) - full URL to MISP modules
 * `MISP_DEBUG` (optional, boolean, default `false`) - enable debug mode (do not enable on production environment)
 * `MISP_OUTPUT_COMPRESSION` (optional, boolean, default `true`) - enable or disable gzip or brotli output compression
+* `MISP_TRUSTED_PROXIES` (optional, string) - a comma-separated list of trusted IPv4 or IPv6 addresses or network ranges from which the `X-Forwarded-For` header is accepted.
 
 [Check more variables that allow MISP customization.](docs/CUSTOMIZATION.md)
 
