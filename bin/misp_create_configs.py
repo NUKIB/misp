@@ -7,6 +7,7 @@ import uuid
 import json
 import hashlib
 import argparse
+import ipaddress
 from urllib.parse import urlparse, quote_plus
 from typing import Optional, Type, Callable, Any, NoReturn, List, Union, Tuple
 from jinja2 import Environment
@@ -99,6 +100,19 @@ def check_oidc_code_challenge(variable_name: str, value: str):
     valid_methods = ("S256", "plain", "")
     if value not in valid_methods:
         raise ValueError(f"Environment variable '{variable_name}' value is not valid, must be one of {valid_methods}")
+
+
+def check_is_list_ips(variable_name: str, value: str):
+    for item in value.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        try:
+            ipaddress.ip_network(item)
+        except ValueError as e:
+            raise ValueError(
+                f"Environment variable '{variable_name}' contains "
+                f"an invalid IP address or network '{item}': {e}")
 
 
 def dict_parser(variable_name: str, value: str, seperator: str = ',', key_value_delimiter: str = '=', variable_description: str = "") -> dict:
@@ -244,6 +258,7 @@ VARIABLES = {
     "MISP_HOME_LOGO": Option(),
     "MISP_FOOTER_LOGO": Option(),
     "MISP_CUSTOM_CSS": Option(),
+    "MISP_TRUSTED_PROXIES": Option(validation=check_is_list_ips),
     # Security
     "GNUPG_SIGN": Option(typ=bool, default=False),
     "GNUPG_PRIVATE_KEY_PASSWORD": Option(sensitive=True),
