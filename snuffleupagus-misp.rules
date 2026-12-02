@@ -48,6 +48,8 @@ sp.disable_function.function("passthru").drop();
 sp.disable_function.function("shell_exec").drop();
 sp.disable_function.function("popen").drop();
 sp.disable_function.function("pcntl_exec").drop();
+sp.disable_function.function("dl").drop();
+sp.disable_function.function("assert").drop();
 
 # PHP execution
 sp.disable_function.function("eval").drop();
