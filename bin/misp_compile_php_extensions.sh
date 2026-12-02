@@ -90,7 +90,7 @@ mv modules/*.so /build/php-modules/
 # Compile snuffleupagus
 mkdir /tmp/snuffleupagus
 cd /tmp/snuffleupagus
-download_and_check https://github.com/jvoisin/snuffleupagus/archive/refs/tags/v0.14.0.tar.gz 080cf7e24d15a8650e271837030fca546e627c7a4c7317710c683282fdcb71c6
+download_and_check https://github.com/jvoisin/snuffleupagus/archive/refs/tags/v0.15.0.tar.gz 356a97af89517a91dbab37b1cb6bd6f81f4732f29e4db847da895a13c96781d5
 cd src
 phpize
 CFLAGS="$DEFAULT_FLAGS" LDFLAGS="$DEFAULT_LDFLAGS" ./configure --silent --enable-snuffleupagus
