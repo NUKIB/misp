@@ -9,21 +9,21 @@ import logging
 import datetime
 import typing
 
+def json_serializer(obj):
+    """JSON serializer for objects not serializable by default json code"""
+    if isinstance(obj, datetime.datetime):
+        return obj.isoformat().replace("+00:00", "Z")
+    raise TypeError(f"Type {type(obj)} not serializable")
+
 try:
-    import orjson as json
+    import fastsimdjson as json
 
     def jsonl_serialize(value) -> bytes:
-        # orjson is a faster alternative of a standard JSON library that supports serializing datetime.datetime by default
-        return json.dumps(value, option=json.OPT_UTC_Z | json.OPT_APPEND_NEWLINE)
+        # fastsimdjson is a faster alternative of a standard JSON library that supports serializing datetime.datetime by default
+        return json.dumpb(value, default=json_serializer, option=json.OPT_APPEND_NEWLINE)
 
 except ModuleNotFoundError:
     import json
-
-    def json_serializer(obj):
-        """JSON serializer for objects not serializable by default json code"""
-        if isinstance(obj, datetime.datetime):
-            return obj.isoformat()
-        raise TypeError(f"Type {type(obj)} not serializable")
 
     def jsonl_serialize(value) -> bytes:
         output = json.dumps(value, default=json_serializer, separators=(',', ':'))
