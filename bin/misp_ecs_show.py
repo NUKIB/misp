@@ -1,11 +1,12 @@
 #!/usr/bin/env python3.12
 # Copyright (C) 2023 National Cyber and Information Security Agency of the Czech Republic
 import sys
-import orjson
 import argparse
 import subprocess
 from typing import Optional
 from pprint import pformat
+
+import fastsimdjson
 
 POSSIBLE_DATASETS = (
     "httpd.access", "httpd.error", "php-fpm.access", "php-fpm.error", "jobber.runs", "supervisor.log", "system.logs",
@@ -38,7 +39,7 @@ def ecs_is_error(item: dict) -> bool:
 def fetch_items():
     vector = subprocess.Popen(["/usr/bin/vector", "--color", "always", "tap", "parse_ecs_*"], stdout=subprocess.PIPE)
     for line in vector.stdout:
-        yield orjson.loads(line)
+        yield fastsimdjson.loads(line)
 
 
 def main(dataset: Optional[list] = None, module: Optional[list] = None, errors_only: bool = False, as_line: bool = False):
