@@ -17,11 +17,29 @@ jobs:
         with:
           result-encoding: string
           script: |
-            const { data: release } = await github.rest.repos.getLatestRelease({
-              owner: 'MISP',
-              repo: 'MISP'
-            });
-            return release.tag_name;
+            const releases = await github.paginate(
+              github.rest.repos.listReleases,
+              {
+                owner: 'MISP',
+                repo: 'MISP',
+                per_page: 100
+              }
+            );
+            const versions = releases
+              .filter(r => !r.draft && !r.prerelease)
+              .map(r => r.tag_name)
+              .filter(tag => /^v?2\.5\.\d+$/.test(tag))
+              .sort((a, b) => {
+                const patchA = Number(a.replace(/^v?2\.5\./, ''));
+                const patchB = Number(b.replace(/^v?2\.5\./, ''));
+                return patchB - patchA;
+              });
+
+            if (versions.length === 0) {
+              throw new Error('No stable MISP 2.5 release found');
+            }
+
+            return versions[0];
 
       - name: Compare with stored version
         id: compare
