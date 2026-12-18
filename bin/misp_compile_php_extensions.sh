@@ -31,7 +31,7 @@ mkdir /build/php-modules/
 # Compile simdjson
 mkdir /tmp/simdjson
 cd /tmp/simdjson
-download_and_check https://github.com/JakubOnderka/simdjson_php/archive/70c201112f01aeb712f3ecfe7f65f8bd1e1873bb.tar.gz 05516e933cf3f351177648343a07fda72d037d1e490d05c8db36ec806f18fa46
+download_and_check https://github.com/JakubOnderka/simdjson_php/archive/820eb5b380748fa1d402ca949773ba4aff65dbf1.tar.gz 11b49c30453b6fb5f1ca857c0aa26cf29200c501fe141836f0a44942be67e5a8
 phpize
 CXXFLAGS="$DEFAULT_FLAGS" CFLAGS="$DEFAULT_FLAGS" LDFLAGS="$DEFAULT_LDFLAGS" ./configure --silent
 make -j"$NPROC"
