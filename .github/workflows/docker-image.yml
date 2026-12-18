@@ -55,6 +55,8 @@ jobs:
           tags: |
             ${{ env.REGISTRY_IMAGE }}
             nukib/misp
+          labels: |
+            org.opencontainers.image.version=${{ env.MISP_VERSION }}
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache-new,mode=max
           build-args: |
@@ -138,6 +140,8 @@ jobs:
           tags: |
             ${{ env.REGISTRY_IMAGE }}
             nukib/misp
+          labels: |
+            org.opencontainers.image.version=${{ env.MISP_VERSION }}
           outputs: type=image,push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
