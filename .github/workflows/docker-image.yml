@@ -34,10 +34,8 @@ jobs:
 
       - name: Fetch variables
         run: |
-          MISP_VERSION=$(cat MISP_VERSION) 
-          for v in $(python3 .github/workflows/docker-version.py ${MISP_VERSION}); 
-            do echo $v >> $GITHUB_ENV; 
-          done
+          MISP_VERSION=$(cat MISP_VERSION)
+          python3 .github/workflows/docker-version.py "$MISP_VERSION" >> "$GITHUB_ENV"
 
       - name: Cache Docker layers
         uses: actions/cache@v6
