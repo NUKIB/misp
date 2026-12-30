@@ -50,7 +50,7 @@ mv modules/*.so /build/php-modules/
 # Compile zstd library and zstd extension
 mkdir /tmp/zstd
 cd /tmp/zstd
-download_and_check https://github.com/kjdev/php-ext-zstd/archive/refs/tags/0.16.0.tar.gz 0dd59954167de75d8bb335268144a54b4df1326c807580305fc0e3763c923f7d
+download_and_check https://github.com/kjdev/php-ext-zstd/archive/refs/tags/0.20.0.tar.gz 1eff395f42d66496be00084d0abc8d47ffafeda90a04fdaf03c5787a611cf0ab
 cd zstd
 download_and_check https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz 2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
 cd ..
@@ -62,7 +62,7 @@ mv modules/*.so /build/php-modules/
 # Compile redis
 mkdir /tmp/redis
 cd /tmp/redis
-download_and_check https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz cb8f81df1a275599e4f8ddcfec7e1f65ed1953e6f5673649149fd680ebff4cad
+download_and_check https://github.com/phpredis/phpredis/archive/refs/tags/6.4.0.tar.gz 0b4d88ac48a6a895d4875a872bd0634371949797b789aa4dadc76efaf8ed5ea8
 phpize
 CFLAGS="$DEFAULT_FLAGS" LDFLAGS="$DEFAULT_LDFLAGS" ./configure --silent --enable-redis-igbinary
 #./configure --silent --enable-redis-igbinary
